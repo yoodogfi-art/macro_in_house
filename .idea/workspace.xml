@@ -2,8 +2,40 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="845c4574-1253-4d27-a1f3-40ee32f45126" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/research/industrial_production/asof_run.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/macro_data/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/macro_data/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/macro_data/kosis.py" beforeDir="false" afterPath="$PROJECT_DIR$/macro_data/kosis.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pull.py" beforeDir="false" afterPath="$PROJECT_DIR$/pull.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/asof_run.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/build_table.py" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/build_table.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/html_report.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output/ip_analysis_table.xlsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output/ip_clean_total.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output/ip_clean_volume.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output/ip_report.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output/projection_log.csv" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output/projection_log.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202604/ip_analysis_table.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202604/ip_analysis_table.xlsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202604/ip_clean_total.csv" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202604/ip_clean_total.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202604/ip_clean_volume.csv" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202604/ip_clean_volume.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202604/ip_report.html" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202604/ip_report.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202605/ip_analysis_table.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202605/ip_analysis_table.xlsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202605/ip_clean_total.csv" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202605/ip_clean_total.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202605/ip_clean_volume.csv" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202605/ip_clean_volume.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202605/ip_report.html" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202605/ip_report.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202606/ip_analysis_table.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202606/ip_analysis_table.xlsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202606/ip_clean_total.csv" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202606/ip_clean_total.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202606/ip_clean_volume.csv" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202606/ip_clean_volume.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202606/ip_report.html" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202606/ip_report.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202607/ip_analysis_table.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202607/ip_analysis_table.xlsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202607/ip_clean_total.csv" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202607/ip_clean_total.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202607/ip_clean_volume.csv" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202607/ip_clean_volume.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202607/ip_report.html" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/asof_202607/ip_report.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/output_retro/projection_log.csv" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/output_retro/projection_log.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/research/industrial_production/readme.md" beforeDir="false" afterPath="$PROJECT_DIR$/research/industrial_production/readme.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/series.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/series.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,16 +63,22 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.1_update_data.executor": "Run",
+    "Python.2_make_report.executor": "Run",
     "Python.asof_run.executor": "Run",
     "Python.backfill.executor": "Run",
+    "Python.backtest.executor": "Run",
     "Python.build_table.executor": "Run",
     "Python.config.executor": "Run",
     "Python.html_report.executor": "Run",
+    "Python.kosis.executor": "Run",
+    "Python.main.executor": "Run",
     "Python.pull.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main"
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/Users/User/PycharmProjects/macro_in_house"
   }
 }]]></component>
   <component name="SharedIndexes">
@@ -59,16 +97,5 @@
       <updated>1787792684049</updated>
     </task>
     <servers />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/main.py</url>
-          <line>8</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>

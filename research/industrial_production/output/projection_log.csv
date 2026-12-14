@@ -1,2 +1,2 @@
-﻿target_month,run_date,proj_level,proj_yoy,adj_proj_yoy,export_yoy_used,beta,n_obs,actual_level,actual_yoy,error_level,error_yoy
-2026-07-01,2026-09-03,124.808,9.963,-6.087,17.53,0.3777,245,117.9,3.877,6.908,6.086
+﻿target_month,run_date,proj_level,proj_yoy,band_pp,proj_lo_yoy,proj_hi_yoy,adj_proj_yoy,export_yoy_used,beta,bias_corr,n_obs,actual_level,actual_yoy,error_level,error_yoy,in_band,ex_ante
+2026-10-01,2026-12-14,119.306,8.263,2.555,5.708,10.818,-0.006,28.015,0.2682,-1.571,298,119.3,8.258,0.006,0.005,True,False

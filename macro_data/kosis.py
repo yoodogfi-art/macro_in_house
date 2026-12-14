@@ -21,13 +21,33 @@ from . import config
 URL = "https://kosis.kr/openapi/Param/statisticsParameterData.do"
 
 
+# KOSIS period codes are fixed-width by frequency: YYYY, YYYYMM, YYYYMMDD.
+# Pick the format by LENGTH, never by trying them in order.
+#
+# Trying "%Y%m%d" first silently corrupted every November and December:
+# pandas lets %m and %d take a single digit, so "202511" parses as
+# year 2025 / month 1 / day 1 -> 2025-01-01, and "202512" -> 2025-01-02.
+# Months 01-10 happened to fail that format (day 0, or an invalid month) and
+# fell through to "%Y%m" correctly, so only the last two months of every year
+# were wrong - which is exactly the kind of bug that hides for years.
+_PRD_FORMATS = {
+    8: "%Y%m%d",
+    6: "%Y%m",
+    4: "%Y",
+}
+
+
 def _parse_prd(s) -> pd.Timestamp:
     s = str(s).strip()
-    for fmt in ("%Y%m%d", "%Y%m", "%Y"):
+
+    fmt = _PRD_FORMATS.get(len(s))
+    if fmt:
         try:
             return pd.to_datetime(s, format=fmt)
         except (ValueError, TypeError):
-            continue
+            pass
+
+    # unexpected width (half-year/quarter codes like 2025Q1): let pandas try
     return pd.to_datetime(s, errors="coerce")
 
 

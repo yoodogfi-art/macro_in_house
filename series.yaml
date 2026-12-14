@@ -1,9 +1,22 @@
-# The data you want. Edit this, then run:  python pull.py
+# The data you want. Edit this, then run:  python run.py data
 #
-# Each entry needs a unique name (becomes the CSV filename) and a source block.
-# FRED: give the series id (+ optional start/end/frequency/units).
-# KOSIS: paste the generated URL. The apiKey in it is ignored (key comes from
-#        .env), so you can leave it or strip it — your call.
+# This is the ONLY file you edit to add or change data. Each entry needs a
+# unique name (becomes data/<name>.csv) and one source block.
+#
+# FRED  : give the series id (+ optional start/end/frequency/units).
+# KOSIS : paste the generated URL. The apiKey in it is ignored (the key comes
+#         from .env), so leave it or strip it — your call.
+#
+# You do NOT edit dates. A routine pull ignores the startPrdDe/endPrdDe in a
+# pasted KOSIS URL and asks for a rolling 24-month window ending this month,
+# so a URL that was generated with endPrdDe=202612 keeps working in January.
+# Full history comes from `python run.py data --full`.
+#
+# Optional keys inside a `kosis:` block:
+#   wide: true        save one column per category instead of long format
+#   window: 36        months back from today for a routine pull (default 24)
+#   pin_dates: true   use the URL's own dates, untouched
+#   overrides: {...}  raw KOSIS params; wins over everything above
 us_unemployment:
   fred:
     id: UNRATE
@@ -17,25 +30,25 @@ us_core_cpi:
 # 이게뭐지
 kr_cpi_goods:
   kosis:
-    url: "https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=KOSIS_API_KEY&itmId=13103134764999+&objL1=13102134764ACC_CD.*AA&objL2=&objL3=&objL4=&objL5=&objL6=&objL7=&objL8=&format=json&jsonVD=Y&prdSe=M&startPrdDe=202607&endPrdDe=202607&smblChk=N&orgId=301&tblId=DT_404Y016"
+    url: "https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=KOSIS_API_KEY&itmId=13103134764999+&objL1=13102134764ACC_CD.*AA&objL2=&objL3=&objL4=&objL5=&objL6=&objL7=&objL8=&format=json&jsonVD=Y&prdSe=M&startPrdDe=202608&endPrdDe=202612&smblChk=N&orgId=301&tblId=DT_404Y016"
 
 # 총생산지수 (광+공+서비스?)
 kr_total_production_index:
   kosis:
     wide: true
-    url: "https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=KOSIS_API_KEY&itmId=T1+&objL1=ALL&objL2=&objL3=&objL4=&objL5=&objL6=&objL7=&objL8=&format=json&jsonVD=Y&prdSe=M&startPrdDe=202607&endPrdDe=202607&orgId=101&tblId=DT_1JH20201"
+    url: "https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=KOSIS_API_KEY&itmId=T1+&objL1=ALL&objL2=&objL3=&objL4=&objL5=&objL6=&objL7=&objL8=&format=json&jsonVD=Y&prdSe=M&startPrdDe=202608&endPrdDe=202612&orgId=101&tblId=DT_1JH20201"
 
-# 수출물가
-kr_export_index:
+# 시도별 광공업 생산, 출하, 재고 (수출 아님)
+kr_regional_production:
   kosis:
     wide: true
-    url: "https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=KOSIS_API_KEY&itmId=T10+T11+T12+T20+T21+T22+&objL1=ALL&objL2=0+A+B+C+D+&objL3=&objL4=&objL5=&objL6=&objL7=&objL8=&format=json&jsonVD=Y&prdSe=M&startPrdDe=2026007&endPrdDe=202609&orgId=101&tblId=DT_1F02001"
+    url: "https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=KOSIS_API_KEY&itmId=T10+T11+T12+T20+T21+T22+&objL1=ALL&objL2=0+A+B+C+D+&objL3=&objL4=&objL5=&objL6=&objL7=&objL8=&format=json&jsonVD=Y&prdSe=M&startPrdDe=202608&endPrdDe=202612&orgId=101&tblId=DT_1F02001"
 
 # 수출량
 kr_export_volume_index:
   kosis:
     wide: true
-    url:  "https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=KOSIS_API_KEY&itmId=13103134523999+&objL1=ALL&objL2=&objL3=&objL4=&objL5=&objL6=&objL7=&objL8=&format=json&jsonVD=Y&prdSe=M&startPrdDe=202412&endPrdDe=202607&orgId=301&tblId=DT_403Y002"
+    url:  "https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=KOSIS_API_KEY&itmId=13103134523999+&objL1=ALL&objL2=&objL3=&objL4=&objL5=&objL6=&objL7=&objL8=&format=json&jsonVD=Y&prdSe=M&startPrdDe=202412&endPrdDe=202612&orgId=301&tblId=DT_403Y002"
 # Example KOSIS entry — replace the url with your own generated one.
 # Use KOSIS_API_KEY as the apiKey placeholder in the URL (same name as in .env);
 # the real key is injected from .env at fetch time, so the placeholder is just

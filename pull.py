@@ -10,10 +10,17 @@ data/_changes/<name>.csv), unchanged values left alone.
 
 A KOSIS series marked `wide: true` in series.yaml is saved WIDE: date first,
 then one column per category (auto-detected from KOSIS's name fields).
+
+Dates: a routine pull asks KOSIS for a rolling window ending THIS month and
+ignores whatever startPrdDe/endPrdDe the pasted URL carries, so series.yaml
+never needs a date edit. See `kosis_window` below for the opt-outs. Full
+history is `python backfill.py`.
 """
 from __future__ import annotations
 
+import datetime as dt
 import sys
+from urllib.parse import parse_qs, urlparse
 
 import yaml
 
@@ -28,6 +35,62 @@ def load_series() -> dict:
     return yaml.safe_load(SERIES_FILE.read_text(encoding="utf-8")) or {}
 
 
+# ---------------------------------------------------------------------------
+# routine pull window
+# ---------------------------------------------------------------------------
+# A KOSIS "generated URL" carries whatever startPrdDe/endPrdDe the KOSIS site
+# happened to put there, and those dates go stale: a URL ending endPrdDe=202612
+# silently stops returning new months in January. You'd have to remember to
+# edit series.yaml every month — and you won't.
+#
+# So a routine pull IGNORES the URL's dates and asks for a trailing window that
+# always ends this month. Nothing is lost: everything merges into the saved CSV
+# (new dates appended, revisions overwritten), and full history still comes from
+# `python backfill.py`.
+#
+# Per-series escape hatches in series.yaml, under the `kosis:` block:
+#     window: 36        # months back from today (default 24)
+#     pin_dates: true   # use the URL's own dates, untouched
+# An explicit `overrides:` block still wins over both.
+
+DEFAULT_WINDOW_MONTHS = 24
+
+
+def _url_param(url: str, key: str) -> str | None:
+    q = parse_qs(urlparse(url).query, keep_blank_values=True)
+    v = q.get(key, [None])[0]
+    return v.strip() if isinstance(v, str) else v
+
+
+def kosis_window(k: dict) -> dict:
+    """startPrdDe/endPrdDe overrides for a routine pull of one KOSIS series.
+
+    Returns {} (leave the URL alone) when the series opts out, or when the
+    table is not monthly — a month count means nothing for prdSe=Q/Y.
+    """
+    if k.get("pin_dates"):
+        return {}
+
+    if (_url_param(k["url"], "prdSe") or "M").upper() != "M":
+        return {}
+
+    months = int(k.get("window", DEFAULT_WINDOW_MONTHS))
+    today = dt.date.today()
+
+    first = today.year * 12 + (today.month - 1) - (months - 1)
+    sy, sm = divmod(first, 12)
+
+    return {
+        "startPrdDe": f"{sy:04d}{sm + 1:02d}",
+        "endPrdDe": f"{today:%Y%m}",
+    }
+
+
+def kosis_overrides(k: dict) -> dict:
+    """Window first, then anything the analyst pinned by hand."""
+    return {**kosis_window(k), **k.get("overrides", {})}
+
+
 def _handle_long(name: str, spec: dict):
     if "fred" in spec:
         f = spec["fred"]
@@ -37,7 +100,10 @@ def _handle_long(name: str, spec: dict):
         )
     else:
         k = spec["kosis"]
-        df = kosis.fetch(name, k["url"], **k.get("overrides", {}))
+        ov = kosis_overrides(k)
+        if "startPrdDe" in ov:
+            print(f"        window {ov['startPrdDe']}-{ov['endPrdDe']}")
+        df = kosis.fetch(name, k["url"], **ov)
     if df.empty:
         print(f"[warn] {name}: no data returned")
         return
@@ -75,7 +141,10 @@ def _handle_long(name: str, spec: dict):
 
 def _handle_wide(name: str, spec: dict):
     k = spec["kosis"]
-    wide, info = kosis.fetch_wide(name, k["url"], **k.get("overrides", {}))
+    ov = kosis_overrides(k)
+    if "startPrdDe" in ov:
+        print(f"        window {ov['startPrdDe']}-{ov['endPrdDe']}")
+    wide, info = kosis.fetch_wide(name, k["url"], **ov)
     if wide.empty or wide.shape[1] <= 1:
         print(f"[warn] {name}: no data returned")
         return
